@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Will You Be My Valentine?</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Arial', sans-serif;
+      background: linear-gradient(to bottom right, #ff9a9e, #fad0c4);
+      text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .page {
+      display: none;
+      height: 100vh;
+      padding: 40px;
+      box-sizing: border-box;
+      position: relative;
+      z-index: 10;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .page.active {
+      display: flex;
+    }
+
+    h1 {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+
+    p {
+      font-size: 1.5em;
+      max-width: 600px;
+    }
+
+    button {
+      margin: 15px;
+      padding: 12px 25px;
+      font-size: 1em;
+      border: none;
+      border-radius: 25px;
+      background: #ff4b5c;
+      color: white;
+      cursor: pointer;
+      z-index: 10;
+    }
+
+    button:hover {
+      background: #ff1e3c;
+    }
+
+    .heart-floating {
+      position: absolute;
+      color: red;
+      font-size: 2em;
+      animation-name: fall;
+      animation-timing-function: linear;
+      animation-iteration-count: infinite;
+      z-index: 1;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-50px) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Pages -->
+  <div class="page active">
+    <div class="heart">❤️</div>
+    <h1>Hi You</h1>
+    <p>I made something special just for you.</p>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Do You Know?</h1>
+    <p>You make my days brighter just by being you.</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Every Smile</h1>
+    <p>Your smile has a way of making everything better.</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Every Moment</h1>
+    <p>Every moment with you feels a little magical.</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Honestly</h1>
+    <p>I can’t help but think how lucky I am.</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>So I Thought…</h1>
+    <p>Why not say this in a special way?</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>You Mean A Lot</h1>
+    <p>More than words can explain.</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>And So…</h1>
+    <p>I have a little question for you.</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Are You Ready?</h1>
+    <p>Take a deep breath ❤️</p>
+    <button onclick="prevPage()">Back</button>
+    <button onclick="nextPage()">Next</button>
+  </div>
+
+  <div class="page">
+    <h1>Will You Be My Valentine?</h1>
+    <div class="heart">💘</div>
+    <button onclick="alert('YAY! ❤️')">Yes</button>
+    <button onclick="alert('Still Cute Anyway 😊')">Of Course</button>
+  </div>
+
+  <script>
+    // Page navigation
+    let currentPage = 0;
+    const pages = document.querySelectorAll('.page');
+
+    function showPage(index){
+      pages.forEach(page => page.classList.remove('active'));
+      pages[index].classList.add('active');
+    }
+
+    function nextPage(){
+      if(currentPage < pages.length - 1){
+        currentPage++;
+        showPage(currentPage);
+      }
+    }
+
+    function prevPage(){
+      if(currentPage > 0){
+        currentPage--;
+        showPage(currentPage);
+      }
+    }
+
+    // Falling hearts
+    const colors = ["#ff4b5c","#ff6f91","#ff8fa3","#ffc0cb"];
+    const numHearts = 30;
+    for(let i=0;i<numHearts;i++){
+      const heart = document.createElement("div");
+      heart.classList.add("heart-floating");
+      heart.style.left = Math.random() * window.innerWidth + "px";
+      heart.style.fontSize = (20 + Math.random()*30) + "px";
+      heart.style.animationDuration = (5 + Math.random()*5) + "s";
+      heart.style.animationDelay = Math.random()*5 + "s";
+      heart.style.color = colors[Math.floor(Math.random()*colors.length)];
+      heart.innerHTML = "❤️";
+      document.body.appendChild(heart);
+    }
+  </script>
+</body>
+</html>
